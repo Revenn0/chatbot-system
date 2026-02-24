@@ -11,6 +11,7 @@ export function setupWhatsApp(io: Server) {
   whatsappClient = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
+      executablePath: process.env.CHROME_PATH || undefined,
       args: ['--no-sandbox', '--disable-setuid-sandbox']
     }
   });
