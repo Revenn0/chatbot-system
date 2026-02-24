@@ -1,0 +1,107 @@
+Preciso que você desenvolva um sistema completo de Chatbot integrado ao
+WhatsApp com painel administrativo web. O sistema deve conter:
+
+---
+
+## 1. ARQUITETURA GERAL
+- Backend em Node.js (Express)
+- Frontend do painel admin em React (ou Next.js)
+- Integração com WhatsApp via biblioteca "whatsapp-web.js" (ou Baileys)
+- Banco de dados (MongoDB ou PostgreSQL) para armazenar conversas,
+  contatos e configurações
+
+---
+
+## 2. PAINEL ADMINISTRATIVO (Frontend)
+- Tela de conexão com QR Code:
+  - Ao acessar o painel, o sistema deve gerar e exibir o QR Code do
+    WhatsApp Web em tempo real na tela
+  - O QR Code deve atualizar automaticamente caso expire
+  - Após a leitura do QR Code pelo celular, exibir status "Conectado" 
+    com indicador visual (verde/vermelho)
+
+- Dashboard principal contendo:
+  - Lista de todas as conversas ativas (similar ao WhatsApp Web)
+  - Visualização das mensagens em tempo real
+  - Campo para responder manualmente qualquer conversa
+  - Indicador de mensagens não lidas
+  - Busca/filtro de contatos e conversas
+  - Status da conexão com o WhatsApp (online/offline)
+
+---
+
+## 3. FUNCIONALIDADES DO CHATBOT
+- Respostas automáticas configuráveis:
+  - Mensagem de boas-vindas para novos contatos
+  - Respostas baseadas em palavras-chave (ex: "horário", "preço", 
+    "endereço")
+  - Menu interativo com opções numeradas (ex: "Digite 1 para..., 
+    2 para...")
+  - Mensagem de ausência (fora do horário comercial)
+
+- Possibilidade de alternar entre modo automático (bot responde) e 
+  modo manual (operador humano responde)
+
+- Fila de atendimento quando houver múltiplos atendentes
+
+---
+
+## 4. RECURSOS TÉCNICOS
+- Comunicação em tempo real via WebSocket (Socket.IO) entre backend 
+  e frontend
+- Persistência de sessão do WhatsApp (não precisar ler QR Code toda 
+  vez que reiniciar o servidor)
+- Envio e recebimento de:
+  - Mensagens de texto
+  - Imagens e arquivos
+  - Áudios
+  - Localização
+- Logs de todas as mensagens trocadas
+- Sistema de autenticação (login/senha) para acessar o painel
+
+---
+
+## 5. ESTRUTURA DE PASTAS ESPERADA
+├── backend/
+│   ├── src/
+│   │   ├── config/        (configurações do banco e WhatsApp)
+│   │   ├── controllers/   (lógica das rotas)
+│   │   ├── services/      (serviço do WhatsApp e chatbot)
+│   │   ├── models/        (modelos do banco de dados)
+│   │   ├── routes/        (rotas da API)
+│   │   └── socket/        (eventos WebSocket)
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   │   ├── components/    (QRCode, ChatList, MessageBox, etc.)
+│   │   ├── pages/         (Login, Dashboard, Settings)
+│   │   ├── services/      (chamadas à API)
+│   │   └── context/       (estado global)
+│   └── package.json
+└── README.md
+
+---
+
+## 6. REQUISITOS DE ENTREGA
+- Código limpo, comentado e organizado
+- README com instruções de instalação e execução
+- Variáveis sensíveis em arquivo .env
+- Tratamento de erros (desconexão, falha na sessão, etc.)
+- O sistema deve funcionar localmente com "npm install" + "npm start"
+
+---
+
+## 7. FLUXO RESUMIDO
+1. Usuário acessa o painel web → Faz login
+2. Sistema exibe QR Code → Usuário escaneia com WhatsApp do celular
+3. Conexão estabelecida → Dashboard carrega as conversas
+4. Mensagens chegam → Bot responde automaticamente OU operador 
+   responde manualmente
+5. Todas as mensagens ficam salvas no banco de dados
+
+---
+
+IMPORTANTE: Comece pelo backend (conexão com WhatsApp + geração do 
+QR Code + WebSocket) e depois passe para o frontend (painel admin). 
+Entregue o código de forma incremental, explicando cada parte.
